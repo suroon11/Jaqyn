@@ -1,0 +1,20 @@
+# Render: New → Blueprint → этот репозиторий
+services:
+  - type: web
+    name: jaqyn
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips '*'
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: JAQYN_DEMO
+        value: "1"
+      - key: JAQYN_RESCUE_PIN
+        value: "112"
+      - key: JAQYN_GATEWAY_KEY
+        value: demo-gateway-key
+      - key: JAQYN_APK_URL
+        value: /static/jaqyn.apk
